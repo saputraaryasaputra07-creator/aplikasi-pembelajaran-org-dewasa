@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adult Learner - Platform Belajar Profesional</title>
+    <style>
+        /* CSS Reset & Variabel */
+        :root {
+            --primary-color: #1e3a8a; /* Biru Tua Profesional */
+            --secondary-color: #2563eb; /* Biru Cerah */
+            --accent-color: #f59e0b; /* Aksen Kuning/Oranye */
+            --bg-light: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --white: #ffffff;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigasi */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn-login {
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            background-color: #fbbf24;
+        }
+
+        /* Section Container */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid #e5e7eb;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .course-img {
+            width: 100%;
+            height: 200px;
+            background-color: #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 3rem;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-tag {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .course-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 1rem;
+        }
+
+        .course-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Features/About Section */
+        .features {
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #eff6ff;
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .footer-col p {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Sembunyikan menu di mobile untuk kesederhanaan */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 4rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <span>📘</span> Adult Learner
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#program">Program Kelas</a></li>
+                <li><a href="#metode">Metode Kami</a></li>
+                <li><a href="#" class="btn-login">Masuk / Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Tingkatkan Karir dan Potensi Anda Tanpa Batas Usia</h1>
+            <p>Platform pembelajaran mandiri yang dirancang khusus dengan pendekatan andragogi untuk profesional, wirausahawan, dan pembelajar dewasa.</p>
+            <a href="#program" class="btn-primary">Mulai Belajar Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Fitur / Metode (Pendekatan Andragogi) -->
+    <section id="metode" class="features">
+        <div class="section-container">
+            <h2 class="section-title">Mengapa Belajar Bersama Kami?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Berbasis Masalah Nyata</h3>
+                    <p>Materi difokuskan pada pemecahan masalah (Problem-Solving) yang relevan dengan kehidupan karir dan bisnis Anda saat ini.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Waktu Fleksibel</h3>
+                    <p>Belajar kapan saja dan di mana saja. Kami mengerti orang dewasa memiliki kesibukan pekerjaan dan keluarga yang padat.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Komunitas Profesional</h3>
+                    <p>Berjejaring dan berdiskusi dengan sesama profesional dari berbagai latar belakang industri untuk memperluas wawasan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Kelas / Modul -->
+    <section id="program" class="section-container">
+        <h2 class="section-title">Program Terpopuler</h2>
+        <div class="courses-grid">
+            <!-- Kartu Kelas 1 -->
+            <div class="course-card">
+                <div class="course-img" style="background: linear-gradient(45deg, #1e3a8a, #3b82f6);">📊</div>
+                <div class="course-content">
+                    <span class="course-tag">Manajemen</span>
+                    <h3 class="course-title">Kepemimpinan Transformatif</h3>
+                    <p class="course-desc">Pelajari strategi memimpin tim lintas generasi, manajemen konflik, dan pengambilan keputusan strategis di era digital.</p>
+                    <div class="course-footer">
+                        <span class="course-price">Rp 499.000</span>
+                        <a href="#" class="btn-outline">Lihat Silabus</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Kelas 2 -->
+            <div class="course-card">
+                <div class="course-img" style="background: linear-gradient(45deg, #047857, #10b981);">💻</div>
+                <div class="course-content">
+                    <span class="course-tag">Teknologi</span>
+                    <h3 class="course-title">Literasi Digital Profesional</h3>
+                    <p class="course-desc">Kuasai alat kolaborasi modern, keamanan siber dasar, dan otomatisasi tugas untuk meningkatkan produktivitas kerja.</p>
+                    <div class="course-footer">
+                        <span class="course-price">Rp 349.000</span>
+                        <a href="#" class="btn-outline">Lihat Silabus</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Kelas 3 -->
+            <div class="course-card">
+                <div class="course-img" style="background: linear-gradient(45deg, #b45309, #f59e0b);">💰</div>
+                <div class="course-content">
+                    <span class="course-tag">Keuangan</span>
+                    <h3 class="course-title">Perencanaan Keuangan Masa Depan</h3>
+                    <p class="course-desc">Panduan praktis mengelola aset, investasi untuk pemula, dan perencanaan dana pensiun yang aman dan terukur.</p>
+                    <div class="course-footer">
+                        <span class="course-price">Rp 399.000</span>
+                        <a href="#" class="btn-outline">Lihat Silabus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: white; margin-bottom: 1rem; display: block;">
+                    <span>📘</span> Adult Learner
+                </a>
+                <p>Mitra terpercaya Anda untuk pembelajaran seumur hidup (Lifelong Learning) dan pengembangan karir profesional.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tautan Cepat</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Tentang Kami</a></li>
+                    <li><a href="#program">Daftar Kelas</a></li>
+                    <li><a href="#">Sertifikasi</a></li>
+                    <li><a href="#">Kisah Sukses</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bantuan & Dukungan</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Panduan Pengguna</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Hubungi Kami</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Adult Learner App. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
